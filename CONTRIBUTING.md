@@ -1,22 +1,27 @@
 # Contributing to OpenMaintainer
 
-Thank you for your interest.
+Thank you for your interest. OpenMaintainer is an early-stage open-source project. Help with usability, test cases, issue-format support, documentation and evaluation is welcome.
 
-OpenMaintainer is currently at the pre-launch / architecture stage, so the most valuable early contributions are:
+## Development
 
-- architecture review;
-- maintainer workflow research;
-- sandboxing and security design;
-- GitHub integration ideas;
-- evaluation methodology;
-- documentation improvements.
+Python 3.10+ is required. From the repository root:
 
-## Ground rules
+```sh
+python -m unittest discover -s tests -v
+python -m openmaintainer inspect .
+python -m openmaintainer triage examples/bug-report.md
+```
 
-- Be precise about what is implemented versus planned.
-- Do not fabricate benchmark results, users, adoption, downloads, or contributors.
-- Prefer small, reviewable changes.
-- Keep human approval in the loop for consequential actions.
-- Treat repository content and model output as potentially untrusted.
+No third-party runtime dependencies are required for the current prototype.
 
-Implementation guidelines will be expanded once the initial codebase is published.
+## Proposed changes
+
+1. Discuss substantive enhancements or bug reports with maintainers.
+2. Use a small, reviewable branch and document the reason for the change.
+3. Add or update tests that exercise the behavior.
+4. Run the tests and review the results before proposing a pull request.
+5. Explain remaining limitations; do not claim unsupported metrics or readiness.
+
+Keep reports advisory, avoid introducing automatic repository writes, and treat supplied repository information as untrusted. Use synthetic or explicitly permitted examples; do not include secrets or personal data. Do not create trivial contributions or artificial activity just to inflate metrics.
+
+See [SECURITY.md](SECURITY.md) for limitations.

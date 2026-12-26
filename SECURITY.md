@@ -1,17 +1,16 @@
-# Security Policy
+# Security and privacy
 
-OpenMaintainer is currently in pre-launch / proposal stage and is not ready for production use.
+OpenMaintainer v0.1.0 is a prototype, not a production-ready security product.
 
-The project is expected to process untrusted repository content and may eventually execute repository code in isolated environments. Security is therefore a core design requirement.
+## Current boundary
 
-Planned safeguards include:
+- Inventory operates on a user-selected local directory. It counts filenames/extensions, not file contents, and skips encountered symbolic links.
+- Issue triage processes an explicitly supplied UTF-8 text file or standard input, with a 64 KiB limit.
+- No network requests, API credentials, model calls, repository modifications, posting, code execution or automatic merging.
+- Reports are advisory and do not identify vulnerabilities, verify bugs, or assess actual test coverage.
 
-- sandboxed execution;
-- restricted credentials;
-- no automatic secret access;
-- explicit permission boundaries;
-- resource limits;
-- audit logs;
-- human approval before consequential actions.
+## Limitations
 
-Please do not use pre-release versions with sensitive repositories or production credentials unless the relevant security controls have been implemented and independently reviewed.
+The inventory is not a hardened filesystem sandbox. Use it on a stable local directory you own or are authorized to inspect; concurrent adversarial file-system changes are outside the prototype's threat model. Do not process sensitive information or production credentials. Skipped files, access errors, scan caps and heuristics can limit report completeness. The project has not been independently security-audited.
+
+Please report security or privacy concerns to the repository owner privately via an appropriate contact method. Avoid publishing secrets, personal data or sensitive reproduction details.

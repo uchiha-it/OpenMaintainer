@@ -1,69 +1,40 @@
-# Architecture — Initial Proposal
+# Architecture
 
-> This document describes the planned architecture. It is intentionally preliminary.
+## Implemented in the v0.1.0 prototype
 
-## Core components
+```text
+User-selected local directory              User-supplied Markdown
+            |                                        |
+      bounded inventory                    heading/keyword heuristic
+            |                                        |
+            +---------- structured report -----------+
+                                |
+                         JSON or Markdown
+                                |
+                         Human review
+```
 
-1. **Repository Adapter**
-   - Local Git repositories
-   - GitHub integration
-   - Metadata, issues, pull requests and diffs
+- `openmaintainer/report.py`: independent, deterministic inventory and issue report functions.
+- `openmaintainer/cli.py`: validates command-line input, bounds issue reads, selects output format and returns an explicit status code.
+- `tests/test_reports.py`: standard-library unit and CLI integration tests.
+- `examples/bug-report.md`: synthetic example.
 
-2. **Repository Indexer**
-   - Source files
-   - Tests
-   - Documentation
-   - Build configuration
-   - Dependency metadata
+The inventory uses directory entries and filename extensions only; repository file contents are not opened. It skips symbolic links and typical generated/dependency directories. The issue triage examines only the provided text, recognizes a small set of English headings and reports whether their sections appear populated. It does not execute a model, infer vulnerabilities, or contact external services.
 
-3. **Issue Intelligence**
-   - Issue classification
-   - Missing-context detection
-   - Relevant-file discovery
-   - Investigation planning
+## Planned, not implemented
 
-4. **Investigation Engine**
-   - Hypothesis generation
-   - Reproduction planning
-   - Evidence capture
+1. Improve issue schemas and multilingual support.
+2. Add optional documented import of exported issue metadata and maintain explicit data access boundaries.
+3. Provide structured maintainer feedback and reproducible evaluation datasets.
+4. Explore review and regression-test planning where maintainers can check outputs independently, within clearly authorized environments.
+5. Evaluate maintainability, report accuracy and practical usefulness with consenting downstream maintainers.
 
-5. **Execution Sandbox**
-   - Isolated command execution
-   - Restricted credentials
-   - Resource limits
-   - Audit logs
+Production execution, autonomous actions, repository write access and model-based investigation are not part of this prototype.
 
-6. **Test Generator**
-   - Reproduction tests
-   - Regression tests
-   - Test explanation
+## Principles
 
-7. **Patch Planner**
-   - Minimal-change proposals
-   - Root-cause explanation
-   - Change impact notes
-
-8. **Pull Request Reviewer**
-   - Diff analysis
-   - Risk detection
-   - Test coverage analysis
-   - Compatibility and security notes
-
-9. **Human Review Gate**
-   - No consequential action without explicit approval
-   - Clear evidence and uncertainty
-
-10. **Evaluation Harness**
-   - Historical bug benchmarks
-   - Human acceptance / rejection signals
-   - Accuracy and usefulness metrics
-
-## Design principles
-
-- Human-in-the-loop
-- Model-agnostic interfaces
-- Reproducibility
-- Explicit uncertainty
-- Safe-by-default execution
-- Auditable actions
-- Minimal credential access
+- Model-agnostic and human-in-the-loop.
+- No silent repository changes.
+- Explicit uncertainty, testable behavior and bounded input.
+- Treat repository content as untrusted.
+- Report actual adoption and evaluation results accurately.
