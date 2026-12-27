@@ -1,0 +1,18 @@
+name: OpenMaintainer inventory
+description: Check for documentation and test filenames without reading project contents
+outputs:
+  files:
+    description: Number of regular files observed
+    value: ${{ steps.inventory.outputs.files }}
+  test-files:
+    description: Number of probable test files
+    value: ${{ steps.inventory.outputs.test-files }}
+  partial:
+    description: True when limits or unreadable entries prevent a full scan
+    value: ${{ steps.inventory.outputs.partial }}
+runs:
+  using: composite
+  steps:
+    - id: inventory
+      shell: bash
+      run: python3 -I -S -B "$GITHUB_ACTION_PATH/integrations/inventory.py"

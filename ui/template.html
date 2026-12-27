@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" dir="ltr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>OpenMaintainer 3.0 · Offline</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17223c;font:14px/1.55 Inter,Arial,sans-serif;--blue:#5145cb;--dim:#586681;--line:#dee3ee}
+
+nav{background:#151e39;color:white}nav>div,main{width:min(1180px,94%);margin:auto}
+.flex,button,nav>div,.row,.pill{display:flex;align-items:center;gap:10px}.spread,nav>div{justify-content:space-between}
+nav>div{min-height:70px}.brand{font:700 21px Inter,Arial;letter-spacing:-.7px;direction:ltr}
+button,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer;background:white;border:1px solid #d6dcec;border-radius:9px;padding:9px 15px;font-weight:bold;justify-content:center;font-size:13px}
+button:hover,select:hover{border-color:var(--blue);background:#f2f1ff}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #35b6be}
+nav button,nav button:hover{background:#263352;border-color:#465271;color:white}
+.off{color:#87e9ce;font-size:12px;margin-inline-end:14px}.off:before{content:'●';margin-inline-end:6px}
+.primary,.primary:hover{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:#4135a8}
+main{padding:30px 0}.eyebrow{color:var(--blue);font-size:12px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.5}h2{font-size:17px}h3{font-size:14px}
+small,.muted,footer{color:var(--dim);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:22px 0}
+.card,.stat{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 6px #18285904;overflow:hidden}
+.stat{padding:17px 20px;display:block;text-align:start;color:var(--dim);font-weight:400}
+.stat b{display:block;font-size:29px;color:#1a233c;line-height:1.25}.stat.active{border-color:#8777eb;box-shadow:0 0 0 1px #8777eb}
+.icon{display:grid;place-items:center;border-radius:12px;width:42px;height:42px;background:var(--bg);color:var(--ink)}
+svg{flex-shrink:0}.panes{display:grid;grid-template-columns:1.24fr 1fr;gap:20px;align-items:start}
+.head,.body{padding:18px 21px}.head{border-bottom:1px solid var(--line);min-height:71px}
+.row{border:0;border-bottom:1px solid #edf0f6;width:100%;border-radius:0;padding:15px 20px;justify-content:start;min-height:61px;font-weight:400;text-align:start}
+.row.selected{background:#f0efff;border-inline-start:4px solid var(--blue);padding-inline-start:16px}
+.row b{flex:1}.id{direction:ltr;display:inline-block;font:600 12px monospace;color:#687491}
+.pill{width:fit-content;background:var(--bg);color:var(--ink);font-weight:bold;font-size:12px;border-radius:30px;padding:5px 10px;gap:6px}
+.pill:before{content:'';width:6px;height:6px;border-radius:6px;background:currentColor}
+.list{max-height:480px;overflow:auto}.foot{background:#fafbfe;padding:13px 20px;font-size:12px;color:var(--dim)}
+.message{padding:14px 16px;border-radius:11px;background:var(--bg);color:var(--ink);margin-top:16px;font-size:13px}
+.item{padding:9px 0;border-bottom:1px solid #eef0f6;font-size:13px}.item b{color:var(--ink)}
+.actions{margin-top:18px;flex-wrap:wrap}footer{margin-top:18px;display:flex;align-items:center;gap:8px}
+#guide{background:#e2e4ff;border:1px solid #cacbf9;padding:15px 19px;border-radius:12px;margin-top:15px;color:#352f86}
+dialog{padding:24px;border:0;border-radius:15px;color:inherit;width:min(540px,94%)}dialog::backdrop{background:#111c3b88}
+textarea{display:block;width:100%;border:1px solid var(--line);border-radius:9px;margin:8px 0;padding:10px;resize:vertical}
+[hidden]{display:none!important}.wrap{flex-wrap:wrap}#notice{color:#963b0e}.plain{background:transparent;color:var(--blue);border:0;padding:7px}
+@media(max-width:900px){.panes{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.intro{align-items:start;flex-direction:column}.off{display:none}.head,.body{padding:14px}.stat{padding:12px}.icon{width:30px;height:30px}.row{padding:13px 10px;gap:7px}.row.selected{padding-inline-start:6px}.pill{font-size:11px;padding:5px 7px}main{padding-top:18px}button,select{padding:8px 10px}.brand{font-size:18px}.list{max-height:315px}h1{font-size:25px}.stat .flex{gap:3px}.stat b{font-size:24px}.stat{font-size:12px}.intro .wrap{gap:5px}.intro button{font-size:12px;padding:8px 6px}.row svg{display:none}}
+#aiBox{background:#e9edff;border-radius:12px;margin-top:18px;padding:12px 16px;color:#333b79}
+#aiToggle[aria-pressed=true]{background:#153d3a;color:#a0f2df;border-color:#153d3a}
+.assistant{background:#f2f1ff;border-inline-start:4px solid #685bdf;margin-bottom:15px;border-radius:9px;padding:14px;color:#352f86}
+.assistant p{margin:6px 0;font-size:13px}.assistant button{margin-top:5px;padding:6px 12px}
+#acceptAI{background:#5145cb;color:white}
+@media(max-width:600px){#aiBox{font-size:12px;padding:10px}.assistant p{overflow-wrap:anywhere}}
+.tag{display:inline-block;margin-inline-start:6px;font:700 10px Inter,Arial;color:#5048bf;background:#e7e4ff;border-radius:4px;padding:2px 5px}
+#charts:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:18px 32px;padding:20px;margin-top:12px}
+#tools{margin-top:14px}#tools button{font-size:13px}#tools [aria-expanded=true]{background:#edeaff;color:#393694}
+.metric{display:grid;grid-template-columns:44% 1fr 25px;align-items:center;gap:9px;margin-top:8px;font-size:12px}
+.metric i,.metric em{display:block;height:8px;background:#edf0f7;border-radius:7px}.metric em{background:#6055d7}
+#charts>div:nth-child(2) em{background:#008a80}#charts>div:nth-child(3) em{background:#d48622}
+.notes{grid-column:1/-1;color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+.priority{font-size:13px;margin-bottom:15px;border-bottom:1px solid var(--line);padding-bottom:13px}
+.priority strong{color:#5445be}.links{margin-top:8px;max-height:96px;overflow:auto}.links button{padding:4px 9px}
+#trialBody>*{display:block;margin:12px 0}#trialBody button{width:100%}button:disabled{opacity:.5;cursor:default}
+@media(max-width:820px){#charts:not([hidden]){grid-template-columns:1fr}#tools{display:grid;grid-template-columns:1fr 1fr}#tools button{padding:8px 4px;font-size:12px}}
+#titleA,#titleB{overflow-wrap:anywhere;max-height:150px;overflow:auto;background:#f3f5fa;margin:14px 0;padding:12px;border-radius:10px}
+.urgent{font-size:11px;color:#a33814;display:block}
+/*STUDIO_CSS*/
+/*REVIEW_CSS*/
+</style>
+<!--LAB-->
+<nav><div><div class="flex brand" lang="en"><svg width="34" height="36" viewBox="0 0 36 36" fill="none" stroke-width="4"><path stroke="#70e2c6" d="M16 4 4 11v14l12 7M20 4l12 7v14l-12 7"/><path stroke="#afa6ff" d="m11 17 5 5 10-10"/></svg>OpenMaintainer</div><div id="switcher" class="flex"><button id="studioLink"></button><button id="reviewLink"></button><button id="queueLink"></button></div><div class="flex"><span id="offline" class="off"></span><button id="lang"></button></div></div></nav>
+<!--STUDIO_HTML-->
+<!--REVIEW_HTML-->
+<main id="triagePage" hidden>
+<div class="flex spread intro"><div><div id="source" class="eyebrow"></div><h1 id="title"></h1><p class="muted" id="sub"></p></div>
+<div class="flex wrap"><button class="plain" id="tour"></button><button id="load"></button><button class="primary" id="save"></button></div></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<div class="flex spread wrap" id="aiBox"><div class="flex wrap"><button id="aiToggle"></button><span id="aiSummary"></span></div><button id="aiDemo"></button></div>
+<div role="alert" id="notice"></div><div id="guide" class="flex spread wrap" hidden></div>
+<div class="flex wrap" id="tools"><button id="workflowDemo" class="primary"></button><button id="insights" aria-controls="charts"></button><button id="order"></button><button id="timing"></button></div>
+<section class="card" hidden id="charts"></section>
+<div class="grid" id="stats"></div>
+<div class="panes"><section class="card"><div class="head flex spread"><h2 id="queue"></h2><select id="filter"></select></div>
+<div class="list" id="rows"></div><div class="foot flex spread"><span id="count"></span><button class="plain" id="reset"></button></div></section>
+<section class="card" id="detail"></section></div>
+<footer id="privacy"></footer>
+</main>
+<dialog id="pair"><h2 id="pairTitle"></h2><p id="titleA" dir="auto"></p><p id="titleB" dir="auto"></p><p id="pairNote" class="muted"></p><div class="actions flex"><button id="pairOpen" class="primary"></button><button id="pairExclude"></button><button id="pairClose"></button></div></dialog>
+<dialog id="trial"><div id="trialBody" aria-live="polite"></div><button id="stopTrial"></button></dialog>
+<dialog id="reply"><h2 id="replyHeading"></h2><select id="replyLang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option></select><textarea id="response" aria-label="Draft" rows="7" spellcheck="false" autocomplete="off"></textarea><div class="flex wrap"><button id="selectReply"></button><button id="closeReply"></button></div></dialog>
+<dialog id="modal"><h2 id="editTitle"></h2><p class="muted" id="warning"></p><label id="label1" for="subject"></label><textarea id="subject" rows="1" spellcheck="false" dir="auto" autocomplete="off"></textarea><label id="label2" for="body"></label><textarea id="body" rows="9" spellcheck="false" dir="auto" autocomplete="off"></textarea><p id="err" role="alert"></p><div class="actions flex"><button id="apply" class="primary"></button><button id="cancel"></button></div></dialog>
+<script>/*PARSER*/</script>
+<script>
+'use strict';
+const D=/*DATA*/, $=s=>document.getElementById(s), size=s=>new TextEncoder().encode(s).length;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\p{Mn}]/gu,'').trim().replace(/^[\s*_:：#?!.]+|[\s*_:：#?!.]+$/gu,'').replace(/\s+/gu,' ');
+const patterns=D.patterns.map(([k,p])=>[k,new RegExp('(?:^|[^\\p{L}\\p{N}_])('+p+')(?![\\p{L}\\p{N}_])','u')]);
+const fields=[...new Set(Object.values(D.headings))];
+function analyze({title,body}){
+ let current='',first='',fence='',comment=false,template=false,found=new Set();
+ for(let line of (title.trim()+'\n'+body).split(/\r\n|[\n\r\u2028\u2029]/)){
+  if(fence){let x=line.trim();if(x.length>=fence.length&&[...x].every(c=>c===fence[0]))fence='';continue}
+  if(!comment){if(line.trimStart().startsWith('>'))continue;
+   const m=line.match(/^ {0,3}(`{3,}|~{3,})/);if(m){fence=m[1];continue}}
+  let clean='',pos=0;
+  while(pos<line.length){let token=comment?'-->':'<!--',end=line.indexOf(token,pos);
+   if(!comment)clean+=line.slice(pos,end<0?undefined:end);
+   if(end<0)break;pos=end+token.length;comment=!comment}
+  clean=clean.trimEnd();if(!clean||clean.trimStart().startsWith('>'))continue;
+  if(!first)first=norm(clean);
+  const m=clean.match(/^[ \t]{0,3}#{1,6}[ \t]+(.+)$/);
+  if(m){let key=norm(m[1]);current=Object.hasOwn(D.headings,key)?D.headings[key]:'';
+   if(current&&current!='environment')template=true}
+  else if(current&&!D.empty.includes(norm(clean.trim().replace(/^(?:[-*+]\s+|\d+[.)]\s+)/,''))))found.add(current)
+ }
+ let kind=patterns.find(([k,re])=>re.test(first))?.[0]||'unclassified';
+ if(template||(kind==='unclassified'&&found.has('environment')))kind='possible_bug';
+ let missing=kind==='possible_bug'?fields.filter(f=>!found.has(f)):[];
+ return {kind,missing,gaps:fields.filter(f=>!found.has(f)),status:missing.length?1:kind==='unclassified'?2:3}
+}
+function validate(input){
+ if(!Array.isArray(input)||input.length>D.limits[1])throw Error();
+ return input.map(r=>{
+  if(!r||typeof r.title!=='string'||!r.title.trim()||/[\r\n\u2028\u2029]/.test(r.title)||'pull_request' in r||typeof(r.body??'')!=='string')throw Error();
+  let body=r.body??'',s=r.title.trim()+'\n'+body;
+  if(size(s)>D.limits[2]||/[\uD800-\uDFFF]/u.test(s))throw Error();
+  return {title:r.title,body}
+ })
+}
+let fr=false,data=validate(D.sample),sample=true,selected=1,filter=0,step=-1,results=[],edited=false;
+const t=(a,e)=>fr?a:e,put=(id,s)=>$(id).textContent=s;
+const colors=[['#eeedff','#5048bf'],['#fff2df','#995009'],['#eaf1ff','#2857ab'],['#def7f0','#106752']];
+const paths=['M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z','M12 8v5m0 3v.2M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0','M10 4a6 6 0 1 0 .01 0M15 15l5 5','M5 12l5 5 9-10','M12 15V3m-5 7 5 5 5-5M4 16v5h16v-5','M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5','M5 9h14v12H5zM8 9V6a4 4 0 0 1 8 0v3'];
+const icon=i=>'<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="'+paths[i]+'"/></svg>';
+const color=i=>'style="--bg:'+colors[i][0]+';--ink:'+colors[i][1]+'"';
+const names=()=>t(["Tous les tickets","Détails manquants","Sans catégorie","À examiner"],['All issues','Missing details','Unclassified','Ready for review']);
+const categories=()=>t({possible_bug:"Bug possible",possible_feature:"Demande de fonctionnalité",possible_documentation:"Documentation",unclassified:"Sans catégorie"},{possible_bug:'Possible bug',possible_feature:'Feature request',possible_documentation:'Documentation',unclassified:'Unclassified'});
+const labels=()=>t(["Environnement","Étapes de reproduction","Résultat attendu","Résultat obtenu"],['Environment','Steps to reproduce','Expected behavior','Actual behavior']);
+const num=i=>'#'+String(i+1).padStart(2,'0');
+/*AI*/
+function render(){
+ document.documentElement.lang=fr?'fr':'en';document.documentElement.dir='ltr';
+ results=data.map(classifyRow);refreshPairs();
+ put('lang',t("English","Français"));put('offline',t("Mode hors ligne",'Offline mode'));
+ put('source',(sample?t("Exemple",'Sample workspace'):t("Espace local",'Local workspace'))+(edited?t(" · Copie modifiée",' · Edited copy'):''));
+ put('title',t("Tri des tickets",'Issue triage'));
+ put('sub',t("Repérez les informations manquantes avant l’analyse.",'Find missing details before investigating a report.'));
+ put('tour',step<0?t("Visite guidée",'Take a tour'):t("Quitter",'Exit tour'));
+ $('load').innerHTML=icon(5)+t("Importer JSON",'Import JSON');$('save').innerHTML=icon(4)+t("Exporter le rapport",'Export report');
+ put('queue',t("File des tickets",'Issue queue'));put('reset',t("Réinitialiser",'Reset sample'));
+ $('privacy').innerHTML=icon(6)+t("Traitement dans cet onglet. Les rapports excluent le texte et les noms des auteurs.",'Processed in this tab. Exported reports omit issue text and author names.');
+ $('filter').setAttribute('aria-label',t("Filtrer les tickets",'Filter issues'));
+ $('filter').innerHTML=names().map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$('filter').value=filter;
+ $('stats').innerHTML=names().map((x,i)=>'<button class="stat '+(i===filter?'active':'')+'" data-filter="'+i+'" aria-pressed="'+(i===filter)+'"><span class="flex spread"><span>'+x+'<b>'+results.filter(r=>!i||r.status===i).length+'</b></span><span class="icon" '+color(i)+'>'+icon(i)+'</span></span></button>').join('');
+ const ids=results.map((_,i)=>i).filter(i=>!filter||results[i].status===filter);
+ if(sorted)ids.sort((a,b)=>urgency(data[a],results[a])-urgency(data[b],results[b]));
+ if(!ids.includes(selected))selected=ids[0]??-1;
+ const badge=r=>'<span class="pill" '+color(r.status)+'>'+names()[r.status]+'</span>';
+ $('rows').innerHTML=ids.map(i=>'<button data-row="'+i+'" aria-pressed="'+(selected===i)+'" class="row '+(selected===i?'selected':'')+'"><span class="id">'+num(i)+'</span><b>'+categories()[results[i].kind]+(urgency(data[i],results[i])===0?'<span class="urgent">'+ranks()[0]+'</span>':'')+(results[i].suggestion&&!decisions.has(i)?'<span class="tag">AI</span>':'')+'</b>'+badge(results[i])+'</button>').join('')||'<p class="body">'+t("Aucun résultat",'No matching rows')+'</p>';
+ put('count',ids.length+t(" sur ",' of ')+data.length+t(" tickets",' issues'));
+ let r=results[selected];
+ $('detail').innerHTML=r?'<div class="head flex spread"><h2>'+t("Détails du ticket ",'Issue details ')+'<span class="id">'+num(selected)+'</span></h2>'+badge(r)+'</div><div class="body"><h3>'+categories()[r.kind]+'</h3>'+
+ (r.kind==='possible_bug'?fields.map((f,i)=>{let miss=r.missing.includes(f);return '<div class="item flex spread" '+color(miss?1:3)+'>'+labels()[i]+'<b>'+(miss?t("Manquant",'Missing'):t("✓ Présent",'✓ Present'))+'</b></div>'}).join(''):'')+
+ '<div class="message" '+color(r.status)+'><h3>'+t("Étape proposée",'Suggested next step')+'</h3>'+
+ (r.missing.length?t("Demander les éléments suivants ",'Ask the reporter for ')+r.missing.map(f=>labels()[fields.indexOf(f)]).join(t(", ", ', '))+'.':({
+ possible_bug:t("Vérifiez les étapes avant de confirmer le bug.",'Verify the reproduction steps before confirming the bug.'),
+ possible_feature:t("Précisez le besoin et les critères de validation.",'Clarify the use case and agree on acceptance criteria.'),
+ possible_documentation:t("Identifiez la page et confirmez la correction.",'Identify the page and confirm the correction.'),
+ unclassified:t("Demandez plus de contexte avant de classer le ticket.",'Read the issue and request more context before labeling it.')
+ })[r.kind])+'</div><div class="actions flex"><button id="edit">'+t("Modifier et vérifier",'Review text & recheck')+'</button></div></div>':'<p class="body">'+t("Changez de filtre ou importez des tickets.",'Choose another filter or import issues.')+'</p>';
+ if(r)$('edit').onclick=edit;
+ aiPanel(r);workflow(r);
+ $('guide').hidden=step<0;
+ if(step>=0){
+ const tips=t(["Six tickets fictifs en deux langues. Trouvez le dossier incomplet.","Il manque le résultat obtenu à la ligne 2. Simulez une réponse.","Les quatre sections sont présentes. Le bug reste à vérifier.","La ligne 6 manque de contexte. Le classement vous revient."],['Six synthetic issues in two languages. Find the one missing details.','Row 2 omits the actual result. Simulate a reply from the reporter.','All four sections are now present. A maintainer still needs to verify the bug.','Row 6 lacks context. The maintainer decides how to classify it.']);
+ $('guide').innerHTML='<b>'+(step+1)+' / 4 · '+tips[step]+'</b><button id="next">'+[t("Repérer les lacunes",'Find gaps'),t("Simuler une réponse",'Simulate reply'),t("Examiner le ticket",'Review unknown'),t("Terminer",'Finish')][step]+'</button>';
+ $('next').onclick=advance
+ }
+}
+function showFilter(i){step=-1;filter=i;render();$('rows').scrollTop=0}
+$('stats').onclick=e=>{let b=e.target.closest('button');if(b)showFilter(+b.dataset.filter)};
+$('filter').onchange=e=>showFilter(+e.target.value);
+$('rows').onclick=e=>{let b=e.target.closest('button');if(b){step=-1;selected=+b.dataset.row;render();if(innerWidth<=900)$('detail').scrollIntoView({block:'start'})}};
+$('lang').onclick=()=>{fr=!fr;put('notice','');render();drawReview();drawDesk()};
+function reset(tour,demo=false){
+ if((!sample||edited||decisions.size||excluded.size)&&!confirm(t("Remplacer la file par l’exemple ?",'Replace the current in-memory queue with the sample?')))return;
+ sorted=false;decisions.clear();excluded.clear();aiDemo=demo;if(demo)aiOn=true;data=validate(demo?D.aiSample:D.sample);sample=true;edited=false;filter=0;selected=demo?0:1;step=tour?0:-1;put('notice','');render();$('rows').scrollTop=0
+}
+$('reset').onclick=()=>reset(false);
+$('tour').onclick=()=>{if(step>=0){step=-1;render()}else reset(true)};
+function advance(){
+ step++;
+ if(step===1){filter=1;selected=1}
+ if(step===2){data[1].body=data[1].body.replace('_À compléter_','Le bouton reste bloqué après le clic.');edited=true;filter=0;selected=1}
+ if(step===3){filter=2;selected=5}
+ if(step===4){step=-1;filter=0}
+ render();$('rows').scrollTop=0
+}
+function edit(){
+ let r=data[selected];put('editTitle',t("Revue locale ",'Local review ')+num(selected));
+ put('warning',t("Modifiez uniquement cette copie temporaire. Évitez les données sensibles.",'Edit this in-memory copy only. Keep sensitive details out.'));
+ put('label1',t("Titre",'Title'));put('label2',t("Description",'Body'));
+ $('subject').value=r.title;$('body').value=r.body;put('err','');
+ put('apply',t("Revérifier",'Recheck'));put('cancel',t("Annuler",'Cancel'));$('modal').showModal()
+}
+$('modal').onclose=()=>{$('subject').value=$('body').value=''};
+$('cancel').onclick=()=>$('modal').close();
+$('apply').onclick=()=>{
+ try{let row=validate([{title:$('subject').value,body:$('body').value}])[0];
+ decisions.delete(selected);for(const key of excluded)if(key.split(':').includes(String(selected)))excluded.delete(key);
+ data[selected]=row;cachedRows=null;edited=true;filter=0;step=-1;$('modal').close();render();
+ $('rows').querySelector('.selected').scrollIntoView({block:'nearest'})
+ }catch{put('err',t("Vérifiez le titre sur une ligne et la limite de 64 Kio.",'Check the single-line title and 64 KiB limit.'))}
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{if(f.size>D.limits[0])throw Error();
+ let rows=validate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())));
+ if((edited||decisions.size||excluded.size)&&!confirm(t("Remplacer les modifications temporaires ?",'Replace temporary edits?')))return;
+ sorted=false;decisions.clear();excluded.clear();aiDemo=false;data=rows;sample=false;edited=false;step=-1;selected=filter=0;put('notice','');render();$('rows').scrollTop=0
+ }catch{put('notice',t("Import impossible. Tableau JSON UTF-8 avec title et body facultatif. Maximum 250 tickets, 1 Mio et 64 Kio par ticket.",'Import failed. Use a UTF-8 JSON array with title and optional body. Max 250 issues, 1 MiB total, 64 KiB per issue.'))}
+};
+function report(){
+ let categories={},missing_counts={},follow_up=[],unclassified_rows=[];
+ results.forEach(({kind,missing},i)=>{
+ categories[kind]=(categories[kind]||0)+1;
+ if(kind==='unclassified')unclassified_rows.push(i+1);
+ if(missing.length)follow_up.push({row:i+1,missing});
+ for(let f of missing)missing_counts[f]=(missing_counts[f]||0)+1
+ });
+ const counts=metrics();
+ const reviewed=aiOn?[...decisions].map(([i,decision])=>({row:i+1,decision})):[];
+ return {report_type:'batch',local_ai:aiOn,analytics:{...counts,priority:Object.fromEntries(['check_impact','bug_review','clarify','plan'].map((k,i)=>[k,counts.priority[i]]))},reviewed,source:sample?'synthetic':'local',edited,total:data.length,categories,missing_counts,incomplete_bugs:follow_up.length,follow_up,unclassified_rows}
+}
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report(),null,2)],{type:'application/json'}));a.download='OpenMaintainer-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};
+render();drawReview();showDesk()
+/*LAB_JS*/
+</script></html>

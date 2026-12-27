@@ -1,0 +1,116 @@
+{
+  "intent": [
+    [
+      "health",
+      "Explain the project score"
+    ],
+    [
+      "tests",
+      "Which tests can be generated?"
+    ],
+    [
+      "review",
+      "Where should I start reviewing?"
+    ],
+    [
+      "docs",
+      "Write API docs"
+    ],
+    [
+      "privacy",
+      "Is my project private?"
+    ],
+    [
+      "release",
+      "Summarize the release"
+    ],
+    [
+      "issues",
+      "How many open tickets?"
+    ],
+    [
+      "unknown",
+      "When is the next train?"
+    ]
+  ],
+  "role": [
+    [
+      "boundary",
+      "clampPercentage"
+    ],
+    [
+      "boundary",
+      "limit_score"
+    ],
+    [
+      "format",
+      "format_user_name"
+    ],
+    [
+      "format",
+      "trimLabel"
+    ],
+    [
+      "predicate",
+      "is_valid_user"
+    ],
+    [
+      "predicate",
+      "can_show_status"
+    ],
+    [
+      "aggregate",
+      "count_lines"
+    ],
+    [
+      "aggregate",
+      "sumItems"
+    ],
+    [
+      "unknown",
+      "abc"
+    ],
+    [
+      "unknown",
+      "run"
+    ]
+  ],
+  "release": [
+    [
+      "feature",
+      "Introduce a new color option"
+    ],
+    [
+      "feature",
+      "Add a new display mode"
+    ],
+    [
+      "fix",
+      "Fix the export crash"
+    ],
+    [
+      "fix",
+      "Correct the output"
+    ],
+    [
+      "docs",
+      "Update the developer guide"
+    ],
+    [
+      "docs",
+      "Explain startup usage"
+    ],
+    [
+      "quality",
+      "Improve tests for totals"
+    ],
+    [
+      "quality",
+      "Refactor list helper"
+    ],
+    [
+      "unknown",
+      "Monday"
+    ]
+  ]
+}

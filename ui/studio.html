@@ -1,0 +1,32 @@
+<main id="studio">
+ <div class="flex spread wrap studioTitle">
+  <div><div id="studioSource" class="eyebrow"></div><h1 id="studioName"></h1></div>
+  <div class="flex wrap"><button id="resetDesk"></button><button id="openStudio" class="primary"></button><button id="deskExport"></button></div>
+ </div>
+ <div id="studioAlert" role="status"></div>
+ <div id="pulse"></div>
+ <section class="card studioCard">
+  <div id="studioTabs" class="flex wrap"></div>
+  <div id="workbench"></div>
+ </section>
+ <footer id="studioFoot"></footer>
+</main>
+<dialog id="studioLoad">
+ <h2 id="readTitle"></h2>
+ <p class="muted" id="readHint"></p>
+ <div id="permissionFields"></div>
+ <div id="pickers" class="flex wrap">
+  <button id="pickFolder"></button><button id="pickFiles"></button><button id="pickReport"></button>
+ </div>
+ <details id="remoteHelp"><summary id="remoteLabel"></summary><p id="remoteNotes"></p>
+ <pre dir="ltr">python -m openmaintainer studio ./project --source --symbols --examples &gt; project.json
+
+python -m openmaintainer github OWNER/REPO --allow-network &gt; project.json</pre>
+ </details>
+ <p id="studioError" role="alert"></p>
+ <button class="plain" id="exitLoad"></button>
+</dialog>
+<input id="dirInput" type="file" webkitdirectory multiple hidden>
+<input id="srcInput" type="file" multiple hidden>
+<input id="reportInput" type="file" accept=".json" hidden>
+<input id="changeInput" type="file" accept=".txt,.log" hidden>

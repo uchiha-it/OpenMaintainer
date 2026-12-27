@@ -34,6 +34,13 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(r["recognized_root_manifests"], ["pyproject.toml"])
         self.assertEqual(r["recommendations"], [])
 
+    def test_deno_root_only(self):
+        self.write("nested/deno.json")
+        self.write("deno.jsonc", "private")
+        self.assertEqual(inspect_repository(self.root)["recognized_root_manifests"], ["deno.jsonc"])
+        self.write("deno.json")
+        self.assertEqual(inspect_repository(self.root)["recognized_root_manifests"], ["deno.json", "deno.jsonc"])
+
     def test_nested_docs_not_root_docs(self):
         self.write("docs/README.md")
         self.assertFalse(inspect_repository(self.root)["root_documents"]["readme"])

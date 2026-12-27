@@ -6,3 +6,29 @@ dist/
 *.egg-info/
 .coverage
 .pytest_cache/
+
+# Local-only work and environment data
+.baseline/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.local/
+private/
+
+private-snapshot*.json
+OpenMaintainer-plan*.md
+
+# Local reviews and downloaded artifacts
+project.json
+inventory.json
+review.json
+OpenMaintainer-summary.json
+README-updated.md
+
+*.vsix
+*.whl
+
+*.inventory.json

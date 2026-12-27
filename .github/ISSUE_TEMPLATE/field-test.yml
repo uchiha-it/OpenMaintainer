@@ -1,0 +1,28 @@
+name: Maintainer feedback
+description: Share a specific observation from a trial without identifying your project
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Do not upload project files, screenshots with personal data, logs or exports. Use made-up names.
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Interface
+      options:
+        - Offline dashboard
+        - Python CLI
+        - GitHub Action
+        - VS Code
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Which decision were you trying to make, and what happened?
+      description: Include the version, whether the result helped, and any false positive you noticed.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: How can we reproduce this with invented data?

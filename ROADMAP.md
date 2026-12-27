@@ -13,16 +13,20 @@ OpenMaintainer is an early-stage project, with a first read-only prototype in ve
 
 ## Phase 2 — Feedback and evaluation
 
-- [ ] Publish and review the prototype
+- [x] Publish a browser preview and reproducible local tests
 - [ ] Recruit consenting maintainers to try the tools on their own projects
 - [ ] Collect practical feedback and false-positive examples with permission
-- [ ] Create reproducible evaluation fixtures and document results
-- [ ] Improve issue template recognition and multilingual support
+- [x] Create reproducible evaluation fixtures and document results
+- [x] Improve issue template recognition and multilingual support
 
 ## Phase 3 — Maintainer workflows
 
-- [ ] Evaluate offline import of issue metadata and changelog summaries
-- [ ] Explore structured review and test-planning assistance for human maintainers
+- [x] Add local title suggestions, candidate comparisons and editable reply drafts
+- [x] Provide an optional two-round classification exercise
+
+- [x] Import offline issue lists and summarize missing fields
+- [x] Evaluate title-based changelog grouping on synthetic fixtures
+- [x] Implement structural review, example-based tests and documentation drafts
 - [ ] Improve accessibility and contributor onboarding
 - [ ] Publish release notes and an evidence-based development report
 

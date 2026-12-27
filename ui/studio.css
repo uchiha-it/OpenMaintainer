@@ -1,0 +1,45 @@
+#studio{--aqua:#66e7cc;--deep:#142544}
+#studio .eyebrow{letter-spacing:0;font-weight:700}
+#studio h1{font-size:28px}
+#studioAlert:not(:empty),#studioError:not(:empty){background:#fff3d7;color:#744016;padding:12px 16px;border-radius:9px;margin-top:14px}
+#pulse{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;margin:22px 0;gap:14px}
+#pulse button{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #e1e5ee;box-shadow:0 4px 14px #21366e05;border-radius:16px;padding:20px;text-align:start}
+#pulse button:hover{border-color:#766ded}
+#pulse button:first-child{color:white;background:radial-gradient(circle at 20% 100%,#275374,transparent 68%),#162647}
+#pulse button:first-child small{color:#bbd8ec}
+#pulse strong{font-size:30px;line-height:1.3;display:block;direction:ltr;width:fit-content;margin:6px 0}
+#pulse small{display:block;font-weight:400;font-size:12px}
+#pulse .ring{display:grid;place-items:center;border-radius:50%;width:68px;height:68px;background:conic-gradient(var(--aqua) var(--pc),#ffffff20 0);flex-shrink:0}
+#pulse .ring span{background:#182e4f;display:grid;place-items:center;border-radius:50%;width:57px;height:57px;font-size:14px;direction:ltr}
+#studioTabs{padding:6px 10px 0;gap:2px;border-bottom:1px solid #e4e6f1}
+#studioTabs button{border:0;background:transparent;border-bottom:3px solid transparent;border-radius:0;padding:13px 17px;color:#566581}
+#studioTabs button[aria-pressed=true]{color:#493ac2;border-color:#564ae3}
+#studioTabs button:hover{background:#f5f4ff}
+#workbench{min-height:340px}
+.studioSplit{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.studioSplit>div,.sectionPad{padding:22px;min-width:0}
+.studioSplit>div+div{border-inline-start:1px solid var(--line);background:#fafbfe}
+#studio p,#studioLoad p{margin:8px 0;line-height:1.75}
+#studio h2,#studioLoad h2{font-size:18px}
+#studio h3{margin-top:12px}
+.studioRows{max-height:380px;overflow:auto;margin:13px -6px}
+.studioRows button{display:flex;justify-content:space-between;width:100%;text-align:start;border:1px solid transparent;border-bottom-color:#eef1f6;border-radius:8px;padding:13px 10px;overflow-wrap:anywhere}
+.studioRows button[aria-current=true]{background:#f2f1ff;border-color:#cdc9ff;color:#4235ad}
+.studioRows small{display:block;font-weight:400;margin-top:4px}
+.studioRows .pill{flex-shrink:0}
+.studioRows code,#workbench strong,#workbench h2{overflow-wrap:anywhere}
+#workbench pre,#studioLoad pre{background:#162647;color:#ddf7ff;font:13px/1.65 monospace;padding:17px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto;unicode-bidi:plaintext}
+#workbench textarea,#workbench input{font:inherit;padding:10px;min-width:0;border:1px solid #cbd3e7;border-radius:8px;width:100%}
+#workbench textarea{font-family:monospace;font-size:13px}
+#workbench .answer{background:#e9f5f3;color:#164d4b;border-inline-start:3px solid #2ba18e;border-radius:9px;padding:13px 16px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#workbench .measure{margin-top:17px}#workbench progress{height:10px;width:100%;accent-color:#544aca}
+#studioLoad{width:min(640px,95%)}
+#studioLoad summary{color:#453ab4;cursor:pointer;margin-top:15px}
+#permissionFields label,#workbench .setting{display:flex;align-items:start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+#permissionFields input,#workbench .setting input{width:18px;height:18px;accent-color:#544aca;flex-shrink:0}
+#pickers{margin-top:16px}#studio .history{max-height:350px;overflow:auto}
+#studio .query{background:#f2f1ff;margin-inline-start:12%;padding:10px 12px;border-radius:9px;overflow-wrap:anywhere;white-space:pre-wrap}
+#studio .statsNote{color:#664b1c;background:#fff3db;border-radius:8px;padding:10px 14px}
+@media(max-width:1030px){#pulse{grid-template-columns:repeat(2,1fr)}#studioTabs button{padding:10px}}
+@media(max-width:800px){.studioSplit{grid-template-columns:1fr}.studioSplit>div+div{border-inline-start:none;border-top:1px solid var(--line)}.studioRows{max-height:245px}.studioSplit>div,.sectionPad{padding:15px}#studio h1{font-size:24px}#pulse button{padding:14px}#pulse .ring{display:none}#pulse{gap:8px}#pulse .icon{display:none}#studioTabs{display:grid;grid-template-columns:repeat(3,1fr)}#studioTabs button{padding:9px 3px;font-size:12px}#studioTabs{padding:5px}.studioTitle .flex{gap:5px}#pulse strong{font-size:25px}#studio .flex button{font-size:12px}}
+@media print{nav,#studioTabs,#studio button:not(#pulse button){display:none}#pulse{display:block}#workbench pre,.studioRows{max-height:none}}

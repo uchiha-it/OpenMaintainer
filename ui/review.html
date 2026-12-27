@@ -1,0 +1,30 @@
+<main id="review">
+ <div class="flex spread wrap headline"><div><div id="period" class="eyebrow"></div><h1 id="reviewTitle"></h1></div>
+ <div class="flex wrap"><button id="example"></button><button id="importPair"></button><button id="exportPlan" class="primary"></button></div></div>
+ <section id="overview"></section>
+ <p id="coverage" class="hint"></p>
+ <div class="desk">
+  <section class="card">
+   <div class="flex spread wrap controls"><h2 id="inboxTitle"></h2><select id="days"></select></div>
+   <div class="flex wrap tabs" id="groups"></div>
+   <div id="records"></div><div id="legend" class="foot"></div>
+  </section>
+  <section class="card" id="brief"></section>
+ </div>
+ <footer id="planPrivacy"></footer>
+</main>
+<dialog id="snapshotDialog">
+ <h2 id="loadHeading"></h2><p id="loadHelp"></p><details id="prepare"><summary id="prepareLabel"></summary>
+<p id="captureHelp"></p>
+<label><span id="rawLabel"></span><input type="file" id="rawIssues" accept=".json,application/json"></label>
+<label><span id="aliasLabel"></span><input id="alias" maxlength="120" autocomplete="off" spellcheck="false"></label>
+<label><span id="timeLabel"></span><input type="datetime-local" id="captureTime" step="1"></label>
+<p id="captureNotice"></p>
+<button id="getSnapshot"></button><p id="captureMessage" role="status"></p></details>
+
+ <label><span id="earlier"></span><input type="file" accept=".json,application/json" id="fileA"></label>
+ <label><span id="later"></span><input type="file" accept=".json,application/json" id="fileB"></label>
+ <p id="compareError" role="alert"></p>
+ <div class="flex wrap"><button id="runCompare" class="primary"></button><button id="dismissCompare"></button></div>
+</dialog>
+<dialog id="inspectIssue"><h2 id="excerptTitle"></h2><div id="excerpt" dir="auto"></div><button id="closeExcerpt"></button></dialog>

@@ -1,0 +1,63 @@
+[possible_bug]
+The app freezes when opening a file
+Screen freezes after login
+Window closes unexpectedly during export
+Application stops responding after a click
+Search returns empty results
+Clicking save does nothing
+Unable to open the dashboard
+Cannot save my settings
+PDF export produces a blank page
+The download button stopped working
+La fenêtre se ferme toute seule
+L’application se bloque après connexion
+Le bouton ne fonctionne plus
+Écran blanc après la mise à jour
+Impossible de sauvegarder les paramètres
+La recherche renvoie une liste vide
+Le téléchargement reste bloqué
+Le programme se ferme pendant un export
+La page ne répond plus
+Le fichier téléchargé est vide
+[possible_feature]
+Please add a dark mode
+Allow users to choose colors
+Could we support more formats
+I would like an option to schedule exports
+Add keyboard shortcuts for search
+It would be useful to enable offline mode
+Let us customize the sidebar
+Please support other languages
+Can we add a print option
+Allow multiple profiles
+Ajouter un mode sombre
+Permettre de choisir les couleurs
+Pourriez vous ajouter des formats
+Je voudrais une option pour planifier les rapports
+Ajouter des raccourcis clavier
+Activer le mode hors ligne
+Permettre la personnalisation du menu
+Prendre en charge plusieurs langues
+Une option pour imprimer serait utile
+Autoriser plusieurs profils
+[possible_documentation]
+The installation guide is outdated
+Update the setup instructions
+Correct the example in the tutorial
+The manual needs a clearer explanation
+Clarify the configuration reference
+A spelling mistake in the user guide
+The quickstart uses obsolete commands
+Missing examples in the tutorial
+Explain this option in the manual
+Revise the getting started instructions
+Le guide d’installation est obsolète
+Mettre à jour les instructions
+Corriger un exemple du tutoriel
+Le manuel manque de précisions
+Clarifier le guide de configuration
+Faute de frappe dans le manuel
+Le tutoriel utilise une ancienne commande
+Le guide manque d’exemples
+Expliquer cette option dans le manuel
+Réviser les instructions de démarrage

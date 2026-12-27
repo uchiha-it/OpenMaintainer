@@ -1,0 +1,154 @@
+{
+  "intent": {
+    "health": [
+      "what is my score",
+      "project health status",
+      "how healthy is the repository",
+      "why did I lose points",
+      "santé du projet",
+      "note du projet"
+    ],
+    "tests": [
+      "what should I test",
+      "generate unit tests",
+      "test coverage",
+      "which functions need examples",
+      "how many tests",
+      "quels tests générer",
+      "couverture des tests",
+      "où sont mes tests",
+      "quels tests ajouter",
+      "what tests should I run"
+    ],
+    "docs": [
+      "write the api documentation",
+      "document my functions",
+      "missing docs",
+      "generate readme",
+      "documentation des fonctions",
+      "documenter le code",
+      "how to document my functions"
+    ],
+    "review": [
+      "review code quality",
+      "which functions are complex",
+      "where do I start",
+      "what needs improvement",
+      "recommend next step",
+      "show code findings",
+      "qualité du code",
+      "que corriger",
+      "what should I improve first",
+      "which functions need refactoring",
+      "what is the next step"
+    ],
+    "privacy": [
+      "privacy settings",
+      "what data leaves my computer",
+      "network or github access",
+      "are files private",
+      "confidentialité",
+      "accès réseau"
+    ],
+    "release": [
+      "release notes",
+      "summarize commits",
+      "what changed",
+      "prepare a new version",
+      "notes de version",
+      "changements récents"
+    ],
+    "issues": [
+      "open issues",
+      "how many reports were closed",
+      "stale tickets",
+      "tickets ouverts",
+      "tickets fermés"
+    ]
+  },
+  "role": {
+    "boundary": [
+      "clamp score",
+      "limit range",
+      "normalize value",
+      "min max",
+      "calculate discount",
+      "compute price",
+      "round percentage",
+      "bound amount",
+      "scale number",
+      "convert units",
+      "shipping band",
+      "calculate threshold",
+      "choose range"
+    ],
+    "format": [
+      "format title",
+      "render text",
+      "join names",
+      "display name",
+      "capitalize label",
+      "clean message",
+      "trim spaces",
+      "slug title",
+      "parse date",
+      "encode text"
+    ],
+    "predicate": [
+      "is visible",
+      "has permission",
+      "can display",
+      "should render",
+      "validate input",
+      "is valid",
+      "check status",
+      "is active",
+      "allow access",
+      "contains item"
+    ],
+    "aggregate": [
+      "total items",
+      "sum amounts",
+      "count results",
+      "average prices",
+      "merge lists",
+      "group items",
+      "sort values",
+      "filter records",
+      "reduce array",
+      "list entries"
+    ]
+  },
+  "release": {
+    "feature": [
+      "add ability",
+      "introduce new option",
+      "support additional formats",
+      "enable new mode",
+      "implement filters",
+      "ajouter une option"
+    ],
+    "fix": [
+      "correct wrong output",
+      "fix crash",
+      "repair broken behavior",
+      "avoid duplicate records",
+      "resolve regression",
+      "corriger le problème"
+    ],
+    "docs": [
+      "update guide",
+      "improve manual",
+      "explain usage",
+      "document example",
+      "ajouter documentation"
+    ],
+    "quality": [
+      "add tests",
+      "improve test coverage",
+      "refactor helper",
+      "cleanup code",
+      "simplify logic"
+    ]
+  }
+}

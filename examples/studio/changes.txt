@@ -1,0 +1,4 @@
+feat: add a shipping band helper
+fix: clamp scores above the upper limit
+docs: include a worked example
+test: cover empty totals

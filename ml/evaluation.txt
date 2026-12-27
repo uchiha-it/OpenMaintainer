@@ -1,0 +1,24 @@
+possible_bug|The application freezes during refresh
+possible_bug|My settings disappear after reboot
+possible_bug|The menu does nothing when clicked
+possible_feature|Could we add custom themes
+possible_feature|Allow keyboard shortcuts for navigation
+possible_feature|Please include a compact view
+possible_documentation|Correct the spelling in the manual
+possible_documentation|The setup guide needs a new example
+possible_documentation|Explain how to configure search
+unclassified|More information
+unclassified|About the latest release
+unclassified|Question about the application
+possible_bug|La recherche ne fonctionne plus
+possible_bug|Le programme se bloque au démarrage
+possible_bug|Impossible de lancer la synchronisation
+possible_feature|Ajouter un bouton pour imprimer
+possible_feature|Je voudrais choisir une autre police
+possible_feature|Permettre plusieurs fenêtres
+possible_documentation|Corriger le guide de démarrage
+possible_documentation|Le manuel est obsolète
+possible_documentation|Il faudrait clarifier les instructions
+unclassified|Besoin de précisions
+unclassified|Une question sur le projet
+unclassified|À propos de la dernière version

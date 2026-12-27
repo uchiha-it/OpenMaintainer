@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Bug: report export stalls",
+    "body": "\n## Environment\nExample application 1.0 on a desktop browser.\n\n## Steps to reproduce\n1. Open the example report.\n2. Select Export.\n\n## Expected behavior\nA report file downloads.\n\n## Actual behavior\nThe button remains in the loading state.\n"
+  },
+  {
+    "title": "Erreur lors de l’export",
+    "body": "\n## Environnement\nVersion 2 sous Linux.\n\n## Étapes pour reproduire\n1. Ouvrir le rapport.\n2. Cliquer sur Exporter.\n\n## Résultat attendu\nUn seul fichier est téléchargé.\n\n## Résultat obtenu\n_À compléter_\n"
+  },
+  {
+    "title": "Bug: export button does not respond",
+    "body": "\n## Environment\nExample application 1.0 on a desktop browser.\n\n## Steps to reproduce\n1. Open the example report.\n2. Select Export.\n\n## Expected behavior\nA report file downloads.\n\n## Actual behavior\nThe button remains in the loading state.\n"
+  },
+  {
+    "title": "Feature request for printing"
+  },
+  {
+    "title": "Documentation du module"
+  },
+  {
+    "title": "More context"
+  }
+]

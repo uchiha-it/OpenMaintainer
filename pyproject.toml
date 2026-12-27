@@ -1,14 +1,14 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "openmaintainer"
-version = "0.1.0"
-description = "Read-only, human-reviewed maintenance reports for open-source projects"
-readme = "README.md"
+version = "3.0.1"
+description = "Offline project review, test contracts, release drafts and multilingual issue triage"
+readme = "PYPI.md"
 requires-python = ">=3.10"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
 dependencies = []
 
 [project.scripts]
@@ -16,3 +16,12 @@ openmaintainer = "openmaintainer.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["openmaintainer"]
+
+[tool.setuptools.package-data]
+openmaintainer = ["model.json", "OpenMaintainer.html", "ACORN-LICENSE.txt"]
+
+[project.urls]
+Homepage = "https://github.com/uchiha-it/OpenMaintainer"
+Documentation = "https://github.com/uchiha-it/OpenMaintainer/blob/main/CLI.md"
+Issues = "https://github.com/uchiha-it/OpenMaintainer/issues"
+Changelog = "https://github.com/uchiha-it/OpenMaintainer/blob/main/CHANGELOG.md"

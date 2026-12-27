@@ -1,0 +1,7 @@
+include PYPI.md README.md LICENSE
+include integrations/inventory.py
+include integrations/vscode/package.json integrations/vscode/extension.js integrations/vscode/README.md
+include scripts/editor_package.py
+recursive-include examples *.md *.json *.py *.js *.txt
+include tests/*.py
+include OpenMaintainer.html ml/training.txt ml/evaluation.txt

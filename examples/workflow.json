@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Bug: export freezes after selecting PDF",
+    "body": "## Environment\nVersion 3.2\n## Expected\nSave a report"
+  },
+  {
+    "title": "Feature request for reading mode"
+  },
+  {
+    "title": "Bug: data loss when saving a draft",
+    "body": "## Steps to reproduce\nSave, close and reopen a draft."
+  },
+  {
+    "title": "Documentation : corriger le guide"
+  },
+  {
+    "title": "PDF export freezes after selecting PDF",
+    "body": "## Environment\nLinux"
+  },
+  {
+    "title": "More context"
+  },
+  {
+    "title": "Bug login fails after update"
+  },
+  {
+    "title": "After update login fails bug"
+  }
+]

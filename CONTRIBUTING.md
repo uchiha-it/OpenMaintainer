@@ -12,7 +12,7 @@ python -m openmaintainer inspect .
 python -m openmaintainer triage examples/bug-report.md
 ```
 
-No third-party runtime dependencies are required for the current prototype.
+The Python runtime uses the standard library. The browser bundles Acorn. See VALIDATION.md for development tools and browser tests. Rebuild both HTML copies with python ui/build.py before packaging.
 
 ## Proposed changes
 
@@ -25,3 +25,29 @@ No third-party runtime dependencies are required for the current prototype.
 Keep reports advisory, avoid introducing automatic repository writes, and treat supplied repository information as untrusted. Use synthetic or explicitly permitted examples; do not include secrets or personal data. Do not create trivial contributions or artificial activity just to inflate metrics.
 
 See [SECURITY.md](SECURITY.md) for limitations.
+
+## A first contribution
+
+[Browse beginner tasks](https://github.com/uchiha-it/OpenMaintainer/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+Pick one reproducible case. Before changing code, run the smallest relevant check.
+A contribution can be a test, an accessibility improvement, or a correction to the guide.
+No real repository export is needed.
+
+| Area | Starting point | Check |
+| --- | --- | --- |
+| English and French issue parsing | `openmaintainer/sections.py` and `examples/bug-report.md` | `python -m unittest discover -s tests -p test_triage.py` |
+| Inventory | `openmaintainer/report.py` | `python -m unittest discover -s tests -p test_reports.py` |
+| GitHub Action | `integrations/inventory.py` | `python -m unittest discover -s tests -p test_action.py` |
+| Editor | `integrations/vscode/extension.js` | `node --test integrations/vscode/extension.test.js` |
+
+Use a fork and a short branch. Submit a focused pull request with a synthetic example,
+the expected behavior and test output. Check your Git author name and use the
+GitHub-provided noreply address if you want to keep your email private.
+Keep generated reports out of the diff. A maintainer reviews each change for
+correctness, compatibility and privacy before deciding whether to merge it.
+
+### Français
+
+Choisissez un cas précis et reproduisez-le avec des données fictives. Décrivez
+le résultat attendu et le résultat observé. Les retours en français sont bienvenus.
+Retirez les adresses, les chemins locaux et les informations privées.

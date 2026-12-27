@@ -1,0 +1,107 @@
+[
+  [
+    1,
+    "Search panel freezes when typing",
+    "Search panel freezes while typing"
+  ],
+  [
+    1,
+    "Login button stays disabled",
+    "Disabled login button stays disabled"
+  ],
+  [
+    1,
+    "Settings lost after update",
+    "Settings lost after version update"
+  ],
+  [
+    1,
+    "Blank screen on startup",
+    "On startup blank screen"
+  ],
+  [
+    1,
+    "Clicking print closes the app",
+    "Clicking print closes app"
+  ],
+  [
+    1,
+    "File upload stuck at 90",
+    "File upload stuck at 90 percent"
+  ],
+  [
+    1,
+    "Écran noir au lancement",
+    "Au lancement écran noir"
+  ],
+  [
+    1,
+    "Impossible de créer un compte",
+    "Impossible de créer un nouveau compte"
+  ],
+  [
+    1,
+    "La recherche reste bloquée",
+    "La recherche reste bloquée parfois"
+  ],
+  [
+    0,
+    "Settings lost on startup",
+    "Search slow on startup"
+  ],
+  [
+    0,
+    "Cannot open the menu",
+    "Cannot close the menu"
+  ],
+  [
+    0,
+    "Search panel freezes when typing",
+    "Search panel needs keyboard shortcuts"
+  ],
+  [
+    0,
+    "Dark mode on mobile",
+    "Dark mode colors on desktop"
+  ],
+  [
+    0,
+    "Login button is disabled",
+    "Login button is misaligned"
+  ],
+  [
+    0,
+    "Slow file upload",
+    "Slow file download"
+  ],
+  [
+    0,
+    "Add a calendar",
+    "Document the calendar"
+  ],
+  [
+    0,
+    "Cannot edit profile",
+    "Cannot edit comments"
+  ],
+  [
+    0,
+    "Impossible de créer un compte",
+    "Impossible de supprimer un compte"
+  ],
+  [
+    0,
+    "Le menu reste ouvert",
+    "Le menu reste fermé"
+  ],
+  [
+    0,
+    "Écran blanc au lancement",
+    "Écran bleu au lancement"
+  ],
+  [
+    0,
+    "Update install guide",
+    "Upload empty archive"
+  ]
+]

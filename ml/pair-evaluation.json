@@ -1,0 +1,62 @@
+[
+  [
+    1,
+    "Bug: export freezes after selecting PDF",
+    "PDF export freezes after selecting PDF"
+  ],
+  [
+    1,
+    "Le bouton exporter devient invisible",
+    "Le bouton exporter devient parfois invisible"
+  ],
+  [
+    1,
+    "The editor closes after save",
+    "After save the editor closes"
+  ],
+  [
+    1,
+    "App freezes on boot",
+    "Application hangs on startup"
+  ],
+  [
+    1,
+    "Unable to print a daily report",
+    "Unable to print a daily report"
+  ],
+  [
+    1,
+    "La page disparait après validation",
+    "Après validation la page disparaît"
+  ],
+  [
+    0,
+    "The editor closes after save",
+    "The editor closes after print"
+  ],
+  [
+    0,
+    "Import cannot read CSV files",
+    "Export cannot write PDF files"
+  ],
+  [
+    0,
+    "Ajouter un filtre",
+    "Corriger un filtre"
+  ],
+  [
+    0,
+    "Le menu affiche des dates",
+    "Le menu affiche des nombres"
+  ],
+  [
+    0,
+    "Cannot export an empty file",
+    "Cannot import an empty file"
+  ],
+  [
+    0,
+    "Need a new icon",
+    "Need a new font"
+  ]
+]

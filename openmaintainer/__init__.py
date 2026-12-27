@@ -1,2 +1,2 @@
 """Read-only maintenance assistance."""
-__version__ = "0.1.0"
+__version__ = "3.0.1"

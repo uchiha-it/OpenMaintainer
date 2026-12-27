@@ -1,79 +1,83 @@
 # OpenMaintainer
 
-**Read-only, human-reviewed maintenance reports for open-source projects.**
+Review a project, triage issues and prepare a release without uploading your local code. OpenMaintainer combines a standalone browser dashboard with a Python command-line tool. You review the output and decide what to share.
 
-> **Status:** v0.1.0 prototype — not a production-ready release  
-> **License:** Apache License 2.0  
-> **Repository owner:** [@uchiha-it](https://github.com/uchiha-it)
+**[Release 3.0.1](https://github.com/uchiha-it/OpenMaintainer/releases/tag/v3.0.1)** · [Getting started](START.md) · [CLI guide](CLI.md) · [Privacy](SECURITY.md) · [Apache 2.0](LICENSE)
 
-OpenMaintainer is an open-source initiative to reduce repetitive software maintenance work while keeping technical judgment and decisions with humans. The first prototype helps maintainers inventory local repositories and assess whether bug reports include the information needed for a useful investigation.
+## Try it in one minute
 
-## What works today
+1. [Download the source ZIP](https://github.com/uchiha-it/OpenMaintainer/archive/refs/tags/v3.0.1.zip), extract it and open **OpenMaintainer.html** in a modern browser. You can also open [the dashboard file](OpenMaintainer.html) on GitHub and select **Download raw file**.
+2. In **Local code review**, choose English and set the example as a baseline. Replace `==` with `===` and select **Review**. The count drops by one. Compare the number and string cases in the test draft.
+3. Download the HTML summary or print it to PDF. Disable print headers and footers to keep local paths out of the PDF.
+4. Scroll to the project workspace and select **English** there. The dashboard opens on a synthetic project. Select **is_visible** to see why its branching and parameter count warrant a closer look.
+5. Open **Tests** and select **clamp_score**. Compare the proposed test cases with the documented inputs and expected results.
+6. Open **Privacy** to see how the score was calculated and which information the dashboard used.
 
-- **Repository inventory:** counts observed files and recognized language extensions, recognizes root-level project documents and build manifests, and detects potential test files using filename heuristics.
-- **Issue triage:** classifies a supplied Markdown issue using simple English heuristics; flags missing sections in possible bug reports and suggests maintainer next steps.
-- **Portable reports:** Markdown for people, JSON for tool integrations.
-- **Read-only:** no repository modifications, model calls, credentials, network requests, execution of inspected code, or automatic GitHub actions.
+The browser demo needs no installation, account or API key.
 
-The prototype uses Python's standard library only at runtime. It is deterministic and is not yet an AI-powered investigation or repository-wide code review system.
+### Démarrage en français
 
-## Quick start
+Ouvrez **OpenMaintainer.html**, choisissez **Français**, puis **Définir la référence**. Remplacez `==` par `===` dans l’exemple et cliquez sur **Analyser**. Comparez les deux tests proposés. Pour le PDF, désactivez les en-têtes et pieds de page afin de masquer le chemin local.
 
-Requires Python 3.10 or higher. From this repository's root:
+## Choose a workspace
+
+| Workspace | What you bring | What you get |
+| --- | --- | --- |
+| [Local review](RELEASE.md) | A single file or pasted code | Line findings, baseline deltas, HTML and print output |
+| [Project](STUDIO.md) | JavaScript modules or a Python project report | A scored review, proposed tests, an API reference and release drafts |
+| [Period review](REVIEW.md) | Two dated exports from the same project | New, reopened and inactive issues, plus a Markdown checklist |
+| [Issue triage](WORKFLOW.md) | A local queue of up to 250 issues | Missing information, potential duplicates and editable replies |
+
+Local review supports English and French. The same languages are available for project review, issue triage and draft replies. In **Issue triage**, choose **Workflow demo** to compare rows 1 and 5. A reviewer can dismiss a suggested match. OpenMaintainer never merges issues or posts replies.
+
+## Run the CLI
+
+Use Python 3.10 or later from the extracted source directory. The CLI runs on the Python standard library.
 
 ```sh
-python -m openmaintainer --help
+python -m openmaintainer --version
 python -m openmaintainer inspect .
-python -m openmaintainer triage examples/bug-report.md --format json
-python -m unittest discover -s tests -v
+python -m openmaintainer batch examples/queue.json --ai
+python -m openmaintainer compare examples/before.json examples/after.json
 ```
 
-The package may also be installed locally using `python -m pip install .` (build dependencies may need network access); that provides the `openmaintainer` command.
-
-### Repository reports
+For Python function analysis, try the bundled example first.
 
 ```sh
-python -m openmaintainer inspect /path/to/project --format json
+python -m openmaintainer studio examples/studio --source --symbols --examples > project.json
 ```
 
-Reports describe observed files, not their contents. Dot directories other than `.github`, common build/dependency directories, symbolic links, and non-regular files are skipped. A scan is limited to 20,000 directory entries and 30 nested directory levels, with lower configurable entry limits via `--max-entries`. A stopped scan is marked partial. Document detection is restricted to root-level files.
+In **Open project**, enable source analysis, names and examples, then choose **Python or GitHub report** and select the JSON file. Each permission controls which details appear in the workspace.
 
-### Issue triage
+## Data and review boundaries
+
+- **Local by default.** The browser works offline. The optional CLI `github` command requires `--allow-network` and makes anonymous read-only requests for public repositories.
+- **Control the output.** The project summary omits source text and symbol names. Detailed reports, snapshots, tests and drafts can contain private data. Keep them outside version control.
+- **Review before running.** Analysis does not execute inspected modules. Running generated tests imports project code. Check the tests and dependencies in a trusted environment first.
+- **Interpret results in context.** The score uses observable maintenance signals. The assistant matches a limited set of project questions. Neither establishes correctness or actual test coverage.
+
+## Compare changes before release
+
+The 2.2 CLI can [compare inventory reports](CLI.md#compare-inventory-reports-cli-22)
+from two checkouts. It flags missing root documentation and fewer likely test files.
+An incomplete scan produces an inconclusive result instead of an apparent deletion.
+
+## Integrations
+
+[Run a GitHub Action or check root documents in VS Code](INTEGRATIONS.md).
+Both integrations are available in the source tree. The source ZIP includes both integrations, the dashboard and the CLI.
+
+[Choose a first task](CONTRIBUTING.md#a-first-contribution) or
+[share a trial result](https://github.com/uchiha-it/OpenMaintainer/issues/new?template=field-test.yml)
+using invented data. We welcome feedback in English and French.
+
+## Verification and contribution
 
 ```sh
-python -m openmaintainer triage examples/bug-report.md
+python -m unittest discover -s tests
+python ml/evaluate.py
 ```
 
-Supply a UTF-8 Markdown file, or use `-` for standard input. Issue text is limited to 64 KiB and is not echoed. For likely bug reports, the prototype checks whether recognized headings for environment, reproduction steps, expected behavior, and actual behavior contain non-placeholder text.
+See [validation results](VALIDATION.md) for the tested environments and browser checks, and [the model card](MODEL.md) for synthetic evaluation results and limitations. To build the portable CLI and wheel, follow [the packaging guide](START.md).
 
-Reports are advisory: a section's presence does not establish that a claim is true, technically sound or sufficient. English heading and keyword matching may misclassify issues or miss differently formatted reports. The prototype never determines severity, validates a bug, proposes an exploit, or assigns labels automatically.
-
-## Tests and evaluation
-
-Run the standard-library unit and CLI integration tests with:
-
-```sh
-python -m unittest discover -s tests -v
-```
-
-The tests cover file/document detection, skipped directories and symlinks, limits, issue classification, placeholders, comment handling, Markdown/JSON output and CLI input errors. They do not demonstrate performance at ecosystem scale or production readiness. The sample in `examples/` is synthetic, not a real downstream user or reported bug.
-
-We welcome independently reproducible feedback and useful contributions. There are no claimed production deployments, download totals, external contributors or adoption figures. Future evidence of impact will be reported only when it exists.
-
-## Development direction
-
-The longer-term goal is maintainer tooling that can summarize repository work, organize reports, help prepare regression tests and review proposed changes, with human review and clear limitations. See [ROADMAP.md](ROADMAP.md) and [ARCHITECTURE.md](ARCHITECTURE.md) for the distinction between working functionality and future work.
-
-Development is model-agnostic; coding assistants may assist with implementation, tests and documentation. They are not required to execute the current prototype.
-
-- No automatic merging or posting.
-- Evidence and human judgment before action.
-- No use of production credentials for the prototype.
-- No execution of untrusted repository code.
-- Transparent limitations and meaningful evaluation.
-
-See [SECURITY.md](SECURITY.md) before using the prototype, and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
-
-## License
-
-Apache License 2.0 — see [LICENSE](LICENSE).
+[Contributing](CONTRIBUTING.md) · [Architecture](ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [Release notes](RELEASE.md) · [Roadmap](ROADMAP.md)

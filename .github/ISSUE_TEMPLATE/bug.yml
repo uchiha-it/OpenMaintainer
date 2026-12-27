@@ -1,0 +1,33 @@
+name: Reproducible bug
+description: Report unexpected behavior with a small, invented example
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Omit account details, private paths, tokens, source code and raw logs. Use synthetic examples.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Release, interface, OS family and language"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use a bundled example or invented data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true

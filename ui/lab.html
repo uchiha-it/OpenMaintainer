@@ -1,0 +1,37 @@
+<section id="lab" lang="en" dir="ltr">
+<style>
+#lab{max-width:1140px;margin:24px auto;padding:0 16px;color:#182946}
+#lab .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#lab .hero{border-radius:18px 18px 0 0;background:linear-gradient(115deg,#101c36,#134962);padding:24px;color:white}
+#lab .hero small{color:#7cf2ce;font-weight:bold;letter-spacing:2px}
+#lab .hero select{color:#17223c}
+#lab .panel{background:white;padding:22px;border-radius:0 0 18px 18px;box-shadow:0 12px 40px #13284d0d}
+#lab .grid3{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0}
+#lab textarea{display:block;background:#101e34;color:#caf6e7;width:100%;min-height:290px;padding:16px;font:14px/1.75 monospace;border-radius:12px;resize:vertical}
+#lab pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 sans-serif;max-height:350px;overflow:auto;margin:0}
+#lab .metrics{background:#edf9f6;color:#075949;padding:14px;border-radius:10px;margin-bottom:12px;font-weight:bold}
+#lab input{max-width:100%}
+#lab .actions3{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+#lab .actions3 button{font-size:13px}
+#lab details{margin-top:15px}
+#lab summary{cursor:pointer;font-weight:bold}
+@media(max-width:760px){#lab .grid3{grid-template-columns:1fr}#lab .hero,#lab .panel{padding:14px}#lab h1{font-size:23px}}
+@media print{body>*:not(#lab),#lab .private{display:none!important}#lab .grid3{display:block}#lab pre{overflow:visible;max-height:none}#lab .hero{color:black;background:none}}
+</style>
+<div class="hero bar"><div><small>OPENMAINTAINER / 3.0</small><h1 data-lab="title"></h1></div>
+<select id="labLocale" aria-label="Language"><option value="0">English</option><option value="1">Français</option></select></div>
+<div class="panel">
+<p class="private" data-lab="hint"></p>
+<div class="grid3">
+<div class="private">
+<div class="bar"><select id="labKind" aria-label="Format"><option value="js">JavaScript ESM</option><option>TypeScript</option><option>Python</option><option>Go</option><option>Rust</option><option>Ruby</option><option>Java</option><option>PHP</option></select>
+<input type="file" id="labFile" aria-label="File" accept=".js,.mjs,.ts,.py,.go,.rs,.rb,.java,.php"></div>
+<textarea id="labCode" aria-label="Code" dir="ltr" spellcheck="false" autocomplete="off"></textarea>
+<div class="actions3"><button class="primary" id="labRun" data-lab="run"></button><button id="labBase" data-lab="base"></button><button id="labDemo" data-lab="demo"></button><button id="labClear" data-lab="clear"></button></div>
+</div>
+<div aria-live="polite"><div class="metrics" id="labStats"></div><pre id="labReport"></pre>
+<div class="actions3 private"><button id="labHtml">HTML ↓</button><button id="labPdf" data-lab="print"></button></div></div>
+</div>
+<details class="private" id="labContracts"><summary data-lab="tests"></summary><p data-lab="warning"></p><pre dir="ltr" id="labTest"></pre></details>
+<p class="private" data-lab="more"></p>
+</div></section>

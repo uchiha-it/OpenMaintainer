@@ -1,0 +1,62 @@
+{
+  "project": "demo",
+  "capturedAt": "2026-03-01T12:00:00Z",
+  "issues": [
+    {
+      "number": 101,
+      "title": "Bug: blank report after PDF export",
+      "createdAt": "2026-02-01T08:00:00Z",
+      "updatedAt": "2026-02-02T09:00:00Z",
+      "state": "OPEN",
+      "body": ""
+    },
+    {
+      "number": 102,
+      "title": "Bug in search after switching language",
+      "createdAt": "2026-02-02T08:00:00Z",
+      "updatedAt": "2026-02-16T09:00:00Z",
+      "state": "CLOSED",
+      "body": ""
+    },
+    {
+      "number": 103,
+      "title": "Documentation : guide de démarrage",
+      "createdAt": "2026-02-07T08:00:00Z",
+      "updatedAt": "2026-02-08T09:00:00Z",
+      "state": "OPEN",
+      "body": ""
+    },
+    {
+      "number": 104,
+      "title": "Feature: scheduled weekly summaries",
+      "createdAt": "2026-02-16T08:00:00Z",
+      "updatedAt": "2026-02-18T09:00:00Z",
+      "state": "OPEN",
+      "body": ""
+    },
+    {
+      "number": 105,
+      "title": "Adjust dashboard colors",
+      "createdAt": "2026-02-19T08:00:00Z",
+      "updatedAt": "2026-02-20T09:00:00Z",
+      "state": "OPEN",
+      "body": ""
+    },
+    {
+      "number": 106,
+      "title": "Bug: toolbar overlaps the search field",
+      "createdAt": "2026-02-19T08:00:00Z",
+      "updatedAt": "2026-02-20T09:00:00Z",
+      "state": "OPEN",
+      "body": ""
+    },
+    {
+      "number": 107,
+      "title": "Docs: update the import example",
+      "createdAt": "2026-02-05T08:00:00Z",
+      "updatedAt": "2026-02-10T09:00:00Z",
+      "state": "OPEN",
+      "body": ""
+    }
+  ]
+}

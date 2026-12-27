@@ -1,0 +1,44 @@
+{
+  "name": "openmaintainer-local",
+  "displayName": "OpenMaintainer Local",
+  "description": "Check root documentation in local folders without reading source files.",
+  "version": "0.2.1",
+  "publisher": "openmaintainer-local",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "openmaintainer.checkDocs",
+        "title": "OpenMaintainer: Check Root Documents"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uchiha-it/OpenMaintainer.git",
+    "directory": "integrations/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/uchiha-it/OpenMaintainer/issues"
+  },
+  "keywords": [
+    "documentation",
+    "offline",
+    "maintenance"
+  ]
+}
